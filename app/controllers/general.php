@@ -1681,6 +1681,7 @@ Http::get('/v1/ping')
     ->inject('authorization')
     ->action(function (Response $response, Document $project, Database $dbForPlatform, Event $queueForEvents, Authorization $authorization) {
         if ($project->isEmpty() || $project->getId() === 'console') {
+            $queueForEvents->reset();
             throw new AppwriteException(AppwriteException::PROJECT_NOT_FOUND);
         }
 
