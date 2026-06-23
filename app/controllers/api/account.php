@@ -643,7 +643,10 @@ Http::delete('/v1/account/sessions')
                 ->setParam('userId', $user->getId())
                 ->setParam('sessionId', $currentSession->getId());
         } else {
-            $queueForEvents->reset();
+            // No cookie session (API key / JWT auth) — fire a bulk-delete event without sessionId.
+            $queueForEvents
+                ->setEvent('users.[userId].sessions.delete')
+                ->setParam('userId', $user->getId());
         }
 
         $response->noContent();
